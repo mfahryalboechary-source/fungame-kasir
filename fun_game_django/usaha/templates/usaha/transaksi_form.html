@@ -1,0 +1,29 @@
+{% extends 'base.html' %}{% block content %}
+<div class="card"><h1>Transaksi Kasir</h1><p class="muted">Satu pelanggan dapat membeli beberapa layanan dan barang dalam satu keranjang. Harga dan total dihitung otomatis dari daftar admin.</p>
+<form method="post" id="checkout">{% csrf_token %}
+<label>Nama pelanggan</label><input name="pelanggan" required placeholder="Nama pelanggan">
+<label>Nomor telepon <span class="muted" id="phonehint">(Opsional, wajib jika ada layanan sewa)</span></label><input name="telepon" id="telepon" placeholder="08xxxxxxxxxx">
+<div class="cart-add"><div><label>Jenis pesanan</label><select id="kind"><option value="rental">Rental PS3 per jam</option><option value="ps3">Sewa PS3</option><option value="tv">Sewa TV</option><option value="combo">Sewa PS3 + TV</option><option value="warung">Barang warung</option></select></div><div><label>Barang / layanan</label><select id="choice"></select></div><div><label>Jumlah</label><input type="number" id="qty" min="1" value="1"></div></div>
+<button type="button" id="add">+ Tambah ke keranjang</button>
+<h3>Keranjang pesanan</h3><div class="table-wrap"><table><thead><tr><th>Pesanan</th><th>Jumlah</th><th>Subtotal</th><th></th></tr></thead><tbody id="cart"><tr><td colspan="4" class="muted">Belum ada pesanan.</td></tr></tbody></table></div>
+<div class="total-box"><span>Total otomatis</span><strong id="total">Rp0</strong></div>
+<label>Metode pembayaran</label><select name="metode"><option value="tunai">Tunai</option><option value="transfer">Transfer</option></select>
+<input type="hidden" name="items" id="items"><button type="submit" class="primary">Simpan transaksi — Lunas otomatis</button>
+</form></div>
+<style>
+.cart-add{display:grid;grid-template-columns:1fr 1.5fr .6fr;gap:12px;align-items:end}.cart-add>div{min-width:0}.total-box{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff1df;padding:16px;border:1px solid #fed7aa;border-radius:10px;margin-top:18px}.total-box strong{font-size:clamp(21px,5vw,28px);color:#bd5d12;overflow-wrap:anywhere}.primary{width:100%;min-height:48px;font-weight:bold}.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.table-wrap table{min-width:430px}
+@media(max-width:650px){.cart-add{grid-template-columns:1fr}.total-box{align-items:flex-start;flex-direction:column}.table-wrap th,.table-wrap td{font-size:13px;padding:9px}}
+</style>
+<script>
+let catalog={tarif:[],produk:[]},cart=[];
+const kind=document.getElementById('kind'),choice=document.getElementById('choice'),qty=document.getElementById('qty');
+const rupiah=n=>'Rp'+Number(n).toLocaleString('id-ID');
+async function init(){const r=await fetch('{% url "data_katalog" %}');catalog=await r.json();updateChoices();}
+function updateChoices(){const k=kind.value;let arr=k==='warung'?catalog.produk:catalog.tarif.filter(x=>{if(k==='rental')return x.nama.toLowerCase().includes('rental');if(k==='ps3')return x.nama.toLowerCase()==='sewa ps3';if(k==='tv')return x.nama.toLowerCase()==='sewa tv';if(k==='combo')return x.nama.toLowerCase().includes('ps3 + tv');return false});choice.innerHTML='';arr.forEach(x=>{let o=document.createElement('option');o.value=x.id;o.textContent=`${x.nama} — ${rupiah(x.harga)}${k==='warung'?' (stok '+x.stok+')':''}`;choice.appendChild(o)});}
+kind.addEventListener('change',updateChoices);
+document.getElementById('add').addEventListener('click',()=>{let k=kind.value,id=Number(choice.value),q=Number(qty.value);if(!id||q<1){alert('Pilih barang/layanan dan jumlah yang benar.');return;}let x=(k==='warung'?catalog.produk:catalog.tarif).find(z=>z.id===id);if(k==='warung'&&q>x.stok){alert('Stok tidak mencukupi.');return;}cart.push({jenis:k,id,jumlah:q,nama:x.nama,harga:x.harga});render();});
+function render(){let body=document.getElementById('cart');body.innerHTML='';let total=0;cart.forEach((x,i)=>{let sub=x.harga*x.jumlah;total+=sub;let tr=document.createElement('tr');tr.innerHTML=`<td>${x.nama}<div class="muted">${rupiah(x.harga)} / satuan</div></td><td>${x.jumlah}</td><td>${rupiah(sub)}</td><td><button type="button" data-i="${i}" class="remove">Hapus</button></td>`;body.appendChild(tr)});if(!cart.length)body.innerHTML='<tr><td colspan="4" class="muted">Belum ada pesanan.</td></tr>';document.getElementById('total').textContent=rupiah(total);document.getElementById('items').value=JSON.stringify(cart.map(({jenis,id,jumlah})=>({jenis,id,jumlah})));}
+document.getElementById('cart').addEventListener('click',e=>{if(e.target.classList.contains('remove')){cart.splice(Number(e.target.dataset.i),1);render();}});
+document.getElementById('checkout').addEventListener('submit',e=>{if(!cart.length){e.preventDefault();alert('Tambahkan minimal satu pesanan.');return;}if(cart.some(x=>['ps3','tv','combo'].includes(x.jenis))&&!document.getElementById('telepon').value.trim()){e.preventDefault();alert('Nomor telepon wajib untuk layanan sewa.');}});
+init();
+</script>{% endblock %}
