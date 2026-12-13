@@ -1,0 +1,5 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block title %}FUN GAME | Administrasi{% endblock %}
+{% block branding %}<h1 id="site-name"><a href="{% url 'admin:index' %}">🎮 FUN GAME — Administrasi</a></h1>{% endblock %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/fungame-theme.css' %}">{% endblock %}
