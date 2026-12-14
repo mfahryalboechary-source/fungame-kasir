@@ -1,0 +1,46 @@
+/* FUN GAME: orange + blue theme */
+:root{--fg-orange:#ff8a1f;--fg-orange-deep:#e76512;--fg-blue:#1266c5;--fg-blue-deep:#0b3470;--fg-ink:#10233f;--fg-glass:rgba(255,255,255,.94)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,Segoe UI,Arial,sans-serif!important;background:linear-gradient(135deg,#fff0df 0%,#e8f3ff 48%,#dceaff 100%)!important;color:var(--fg-ink)!important;min-height:100vh;position:relative;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;z-index:0;width:360px;height:360px;border-radius:50%;filter:blur(3px);opacity:.24;pointer-events:none;animation:fg-float 14s ease-in-out infinite alternate}
+body:before{background:radial-gradient(circle,#ff941f 0%,#ff941f00 70%);top:-120px;left:-100px}
+body:after{background:radial-gradient(circle,#2586ee 0%,#2586ee00 70%);right:-130px;bottom:-140px;animation-delay:-6s}
+body>*{position:relative;z-index:1}
+@keyframes fg-float{from{transform:translate3d(0,0,0) scale(.9)}to{transform:translate3d(35px,28px,0) scale(1.18)}}
+header{background:linear-gradient(105deg,#0b3470,#1266c5 58%,#f07818)!important;box-shadow:0 8px 28px #0b34702b!important}
+header nav a{background:rgba(255,255,255,.13)!important;border:1px solid #ffffff55!important;backdrop-filter:blur(8px);transition:transform .2s,background .2s}
+header nav a:hover{background:#ff8a1f!important;transform:translateY(-2px)}
+.wrap{animation:fg-enter .55s ease both}
+@keyframes fg-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.card{background:var(--fg-glass)!important;border:1px solid #ffffff!important;box-shadow:0 12px 34px #124b8120!important;backdrop-filter:blur(12px);transition:transform .22s,box-shadow .22s}
+.grid>.card:hover{transform:translateY(-4px);box-shadow:0 17px 38px #124b812b!important}
+.stat{background:linear-gradient(100deg,#ed7118,#1266c5);background-clip:text;-webkit-background-clip:text;color:transparent!important}
+button,.btn{background:linear-gradient(105deg,#f07818,#ff9e32 48%,#1266c5)!important;box-shadow:0 6px 16px #1266c52b!important;transition:transform .2s,filter .2s!important}
+button:hover,.btn:hover{filter:saturate(1.2) brightness(1.04);transform:translateY(-2px)}
+input,select,.form-control{border-color:#b8d5f6!important;box-shadow:0 1px 3px #174b8010}
+input:focus,select:focus{outline:3px solid #ffb45e!important;border-color:#1266c5!important}
+thead th,th{color:#0b3470}
+td,th{border-color:#dbeafe!important}
+.total-box{background:linear-gradient(110deg,#fff0df,#e5f1ff)!important;border-color:#b8d5f6!important}
+/* Django admin */
+#header{background:linear-gradient(105deg,#0b3470,#1266c5 60%,#f07818)!important;color:#fff!important;box-shadow:0 7px 24px #0b34702b}
+#branding h1,#branding h1 a:link,#branding h1 a:visited,#user-tools,#user-tools a{color:#fff!important}
+#user-tools a:hover{color:#ffe0bd!important}
+#nav-sidebar{background:rgba(255,255,255,.75)!important;border-right:1px solid #cfe2fa!important;backdrop-filter:blur(10px)}
+.module,.dashboard .module,#content-main .module,#changelist-filter,#changelist-form .results{background:rgba(255,255,255,.94)!important;border:1px solid #d5e7fb!important;border-radius:13px!important;box-shadow:0 9px 25px #124b8115!important;overflow:hidden}
+.module h2,.module caption,.inline-group h2{background:linear-gradient(100deg,#0b3470,#1266c5 65%,#ed781c)!important;color:#fff!important}
+#content h1,#content h2,#content h3{color:#103d78}
+.button,.submit-row input,.object-tools a,.addlink,.changelink,a.button,input[type=submit],input[type=button]{background:linear-gradient(105deg,#ed781c,#ff9b2f 48%,#1266c5)!important;color:#fff!important;border:0!important;border-radius:8px!important;transition:transform .18s,filter .18s!important}
+.button:hover,.submit-row input:hover,.object-tools a:hover,a.button:hover,input[type=submit]:hover{filter:brightness(1.07);transform:translateY(-1px)}
+#content-related .module{border-radius:12px!important}
+#changelist table thead th{background:#e9f3ff!important}
+#changelist table tbody tr:hover{background:#fff3e6!important}
+.paginator a,.pagination a{color:#1266c5!important}
+input,select,textarea{border-radius:7px!important}
+.breadcrumbs{background:#e4f0ff!important;color:#123d70!important;border-radius:8px;padding:10px 14px}
+.breadcrumbs a{color:#0b5db5!important}
+.login #container{border:1px solid #d6e7fa!important;border-radius:18px!important;box-shadow:0 18px 50px #0b34702a!important;overflow:hidden}
+.login #header{padding:18px 16px}
+@media(max-width:767px){body:before,body:after{width:230px;height:230px}#content{padding:12px!important}.module{overflow-x:auto}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
